@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Collections Plus - 集锦增强器",
+  "version": "1.0.0",
+  "description": "增强版集锦：智能标签、批注、链接监测、Markdown/Notion/飞书导出",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "sidePanel",
+    "tabs",
+    "alarms",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Collections Plus",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "打开 Collections Plus 侧边栏"
+    }
+  }
+}

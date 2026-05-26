@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { --bg:#1e1e2e; --surface:#313244; --text:#cdd6f4; --sub:#6c7086; --accent:#89b4fa; --green:#a6e3a1; --red:#f38ba8; --purple:#cba6f7; --border:#45475a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; font-size:13px; background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100vh; }
+  /* ── Top Bar ── */
+  .topbar { display:flex; gap:6px; padding:10px; border-bottom:1px solid var(--border); align-items:center; }
+  .topbar button { white-space:nowrap; }
+  .btn { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:5px 10px; border-radius:5px; cursor:pointer; font-size:12px; transition:all .15s; }
+  .btn:hover { background:var(--border); }
+  .btn.primary { background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }
+  .btn.primary:hover { opacity:.85; }
+  .btn.danger { background:var(--red); color:var(--bg); border-color:var(--red); }
+  .btn.small { padding:2px 6px; font-size:10px; }
+  .spacer { flex:1; }
+  /* ── Tabs ── */
+  .tabs { display:flex; gap:2px; padding:0 10px; border-bottom:1px solid var(--border); }
+  .tab { padding:6px 14px; font-size:12px; cursor:pointer; border-bottom:2px solid transparent; color:var(--sub); transition:all .15s; }
+  .tab:hover { color:var(--text); }
+  .tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  /* ── Content ── */
+  .content { flex:1; overflow-y:auto; padding:10px; }
+  /* ── Collections Strip ── */
+  .col-strip { display:flex; gap:6px; padding:8px 10px; flex-wrap:wrap; border-bottom:1px solid var(--border); align-items:center; }
+  .col-chip { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:12px; font-size:11px; cursor:pointer; background:var(--surface); border:2px solid transparent; transition:all .15s; }
+  .col-chip:hover { border-color:var(--border); }
+  .col-chip.active { border-color:var(--accent); background:#2a3a5c; }
+  .col-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .col-chip .count { font-size:10px; color:var(--sub); }
+  .col-chip .del { font-size:10px; color:var(--sub); margin-left:2px; padding:1px 3px; border-radius:3px; }
+  .col-chip .del:hover { background:var(--red); color:var(--bg); }
+  .add-col-btn { font-size:18px; color:var(--sub); cursor:pointer; padding:0 4px; }
+  .add-col-btn:hover { color:var(--accent); }
+  /* ── Items ── */
+  .item { background:var(--surface); border-radius:6px; padding:10px; margin-bottom:6px; position:relative; border-left:3px solid transparent; transition:all .15s; }
+  .item:hover { border-left-color:var(--accent); }
+  .item.selected { background:#2a3a5c; border-left-color:var(--accent); }
+  .item-header { display:flex; gap:8px; align-items:flex-start; }
+  .item-favicon { width:16px; height:16px; border-radius:2px; flex-shrink:0; margin-top:1px; }
+  .item-title { font-weight:600; color:var(--accent); cursor:pointer; word-break:break-all; }
+  .item-title:hover { text-decoration:underline; }
+  .item-url { font-size:11px; color:var(--sub); word-break:break-all; }
+  .item-tags { display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+  .tag { background:var(--border); color:var(--green); padding:2px 7px; border-radius:10px; font-size:10px; cursor:pointer; display:inline-flex; align-items:center; gap:3px; }
+  .tag:hover { background:var(--red); color:var(--bg); }
+  .tag .x { font-size:9px; opacity:.7; }
+  .tag-add-btn { font-size:10px; color:var(--sub); cursor:pointer; padding:2px 6px; border-radius:10px; background:transparent; border:1px dashed var(--border); }
+  .tag-add-btn:hover { color:var(--accent); border-color:var(--accent); }
+  .note-inline { width:100%; margin-top:6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:6px; font-size:11px; font-family:inherit; resize:none; }
+  .note-text { font-size:11px; color:#a6adc8; margin-top:4px; font-style:italic; cursor:pointer; }
+  .note-text:hover { color:var(--accent); }
+  .item-actions { display:flex; gap:4px; margin-top:4px; }
+  .empty-hint { text-align:center; padding:30px; color:var(--sub); }
+  .empty-hint kbd { background:var(--surface); padding:1px 5px; border-radius:3px; font-size:11px; border:1px solid var(--border); }
+  /* ── Search ── */
+  .search-box { width:100%; padding:8px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:13px; }
+  /* ── Export ── */
+  .export-grid { display:grid; gap:8px; grid-template-columns:1fr 1fr; }
+  .export-card { background:var(--surface); border-radius:6px; padding:12px; cursor:pointer; border:1px solid transparent; transition:all .15s; }
+  .export-card:hover { border-color:var(--accent); }
+  .export-card h4 { font-size:13px; margin-bottom:4px; }
+  .export-card p { font-size:11px; color:var(--sub); }
+  /* ── Inline Edit Popup ── */
+  .popup-overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.6); z-index:10; display:flex; align-items:center; justify-content:center; }
+  .popup { background:var(--surface); border-radius:8px; padding:16px; min-width:250px; }
+  .popup input { width:100%; margin:8px 0; }
+  .popup-btns { display:flex; gap:6px; justify-content:flex-end; }
+  input, textarea, select { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:5px 8px; font-size:12px; font-family:inherit; }
+  input:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- Top Action Bar -->
+<div class="topbar">
+  <button class="btn primary" id="btnQuickAdd" title="收藏当前标签页 (Ctrl+Shift+S)">+ 收藏当前页</button>
+  <span class="spacer"></span>
+  <span id="itemCount" style="font-size:11px;color:var(--sub)"></span>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <div class="tab active" data-tab="collections">集锦</div>
+  <div class="tab" data-tab="search">搜索</div>
+  <div class="tab" data-tab="export">导出</div>
+</div>
+
+<!-- Collections Strip -->
+<div class="col-strip" id="colStrip"></div>
+
+<!-- Main Content -->
+<div class="content" id="viewCollections">
+  <div id="itemsList"></div>
+</div>
+
+<div class="content hidden" id="viewSearch">
+  <input type="text" class="search-box" id="searchInput" placeholder="搜索标题 / 标签 / 批注 / URL ...">
+  <div id="searchResults" style="margin-top:8px"></div>
+</div>
+
+<div class="content hidden" id="viewExport">
+  <h3 style="margin-bottom:10px;color:var(--purple)">导出集锦</h3>
+  <select id="exportCol" style="margin-bottom:10px"><option value="all">全部集锦</option></select>
+  <div class="export-grid">
+    <div class="export-card" id="btnExportMD"><h4>Markdown</h4><p>带标签和批注的 .md 文件</p></div>
+    <div class="export-card" id="btnExportJSON"><h4>JSON</h4><p>完整数据备份</p></div>
+    <div class="export-card" id="btnExportCSV"><h4>CSV</h4><p>表格格式</p></div>
+  </div>
+  <h3 style="margin:14px 0 8px;color:var(--purple)">链接健康</h3>
+  <button class="btn" id="btnCheckLinks">立即检测失效链接</button>
+  <div id="linkStats" style="margin-top:6px;font-size:11px;color:var(--sub)"></div>
+</div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
