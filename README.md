@@ -46,25 +46,25 @@
 
 ## 截图
 
-> 以下截图展示核心功能界面。请将你的截图放在 `screenshots/` 文件夹中。
+### 主界面 - 侧边栏收藏列表 + 标签
+![主界面](screenshots/01-main.png)
 
-| 功能 | 截图位置 |
-|------|------|
-| 主界面 - 收藏列表 + 标签 | `screenshots/01-main.png` |
-| 右键菜单 | `screenshots/02-contextmenu.png` |
-| 搜索功能 | `screenshots/03-search.png` |
-| 批注编辑 | `screenshots/04-note.png` |
-| 导出功能 | `screenshots/05-export.png` |
+### 右键菜单 - 打开/添加到集锦增强器
+![右键菜单](screenshots/02-contextmenu.png)
 
-### 需要截的图
+### 全文搜索 - 搜索标题、标签、批注
+![搜索](screenshots/03-search.png)
 
-1. **主界面**：打开侧边栏，收藏几条网页、打上标签的状态
-2. **右键菜单**：在任意网页右键，展示"添加到集锦增强器"和"打开集锦增强器"
-3. **搜索**：在搜索栏输入关键词，展示搜索结果
-4. **批注**：点击"批注"后正在编辑的状态（textarea 高亮）
-5. **导出**：导出页的界面
+### 内联批注 - 直接编辑，Enter 保存
+![批注](screenshots/04-note.png)
 
-截图尺寸建议 **1280×800**，保存到 `screenshots/` 文件夹。
+### 多格式导出 - Markdown / JSON / CSV
+![导出](screenshots/05-export.png)
+
+### 链接健康检测 - 自动发现失效链接
+![链接检测](screenshots/06-linkcheck.png)
+
+> 注：部分网站可能因网络波动被误判为失效，建议在稳定网络环境下检测。
 
 ## 权限说明
 
